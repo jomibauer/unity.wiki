@@ -4,6 +4,8 @@ I think this is where I'll keep track of changes I want to make in the future on
 
 Just making a list and adding to it here so I can work on choose on what to work on.
 
+## BUG: can't target units on the right sometimes
+
 ### Tiles with different terrain and stat bonuses.
 
 ### Different movement types
