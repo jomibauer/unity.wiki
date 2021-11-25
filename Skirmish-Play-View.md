@@ -1,6 +1,8 @@
 # Skirmish Play View
 Skirmish Play view is the UI that overlays the battlefield when units take some action on another unit.
 
+![SkirmishPlayView (v1)](https://i.imgur.com/n4eNhIW.png)
+
 It's made of three canvases.  One that's a parent window for all the elements, and two smaller ones that draw the healthbars.  These are separate canvases for performance reasons.  In the process of updating a canvas, Unity refreshes the entire canvas whenever one thing changes.  Because HP is going to change so often, it's better to keep those health bars as their own separate canvas, since the other information displayed in the view is static once the battle starts.
 
 ## **FUTURE CHANGES**
