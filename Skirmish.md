@@ -12,8 +12,8 @@ Skirmishes are managed by the SkirmishController, and they're represented by the
 ## SkirmishController
 
 The SkirmishController is what turns two units and their equipped items into the data required to carry out a skirmish.  It takes the two units involved in a skirmish and a string that describes the type of skirmish.  It turns the Unit stats into SkirmishStatSets for the involved units, which are used to calculate the outcome of a skirmish.  The outcome of a skirmish is broken down into another class, called a Round.  A skirmish has a round for every turn of the skirmish, and they contain bools that tell the game whether a Unit got a hit, crit, or whatever that portion of the skirmish.  
-https://i.imgur.com/5BXR0jx.png
 
 | ![Skirmish Flow Chart](https://i.imgur.com/5BXR0jx.png) |
 |:--:| 
 | *A diagram of a skirmish from start to finish* |
+
