@@ -7,7 +7,6 @@ I think this is where I'll keep track of changes I want to make in the future on
  * Different movement types
  * Chests/Event tiles
 
-Just making a list and adding to it here so I can work on choose on what to work on.
 
 ## To-do:
 
