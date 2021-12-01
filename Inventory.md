@@ -1,7 +1,7 @@
-| ![slimefall version 1 of the inventory](https://imgur.com/a/jkQjQ3R) |
+| ![slimefall version 1 of the inventory](https://i.imgur.com/3RHyxXK.png) |
 |:--:| 
 | *What we've got* |
 
 What we want               |  
 :-------------------------:|:-------------------------:
-![](https://imgur.com/a/wQjQEvZ)  |  ![](https://imgur.com/a/v49CLR7)
+![](https://i.imgur.com/YeHufJl.png)  |  ![](https://i.imgur.com/JTWBDN0.png)
