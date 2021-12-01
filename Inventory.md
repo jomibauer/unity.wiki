@@ -2,5 +2,7 @@
 |:--:| 
 | *What we've got* |
 
-What we want
-![](https://i.imgur.com/YeHufJl.png)  |  ![](https://i.imgur.com/JTWBDN0.png)
+
+| ![](https://i.imgur.com/YeHufJl.png) ![](https://i.imgur.com/JTWBDN0.png) |
+|:--:| 
+| *What we want* |
