@@ -17,7 +17,9 @@ public void OnNotification(object sender, object obj)
 ```
 When the notification is posted, the listener reacts by calling the function above, which prints the object passed as an argument to the console.  Note the two parameters, both generic object types, in the function signature.  These cannot change, and our AddObserver function will complain if the method passed to it in the first argument doesn't have this identical signature.  
 
-A note on posting objects: by making the parameter for the object we're posting with the notification a generic `object` type, it allows us to post objects of any type, as every object in c# inherits from this base object.  However, it does require then that if we want to use a specific object, we need to explicitly cast it to that type when it gets used.  
+### A note on posting generic objects
+
+By making the parameter for the object we're posting with the notification a generic `object` type, it allows us to post objects of any type, as every object in c# inherits from this base object.  However, it does require then that if we want to use a specific object, we need to explicitly cast it to that type when it gets used.  
 
 As an example, say I post a Tile in a notification.
 ```
