@@ -1,0 +1,15 @@
+## Our State Machine
+
+This is the central object in our scene.  It doesn't really know or do much on its own, but it's our stateMachine and our game controller, basically, so it is like the kind of central channel through which every bit of info or logic travels through to talk to one another.
+
+### Adding fields to the BattleController
+Its first role is as a state machine.  It's the "owner" of all our Gamestates, and the references it has are available to all the states we have.  By adding a public field and making a reference accessible in the BattleController, that thing is therefore highly exposed.  A consequence of our state machine design is that we don't really know how exposed a field on the battle controller is -- calls by States to these fields are indirect through getters & setters, and so VSCode doesn't know how often were using something.  To prevent things from getting out of hand, its better to only have references to things on the Battle controller when absolutely necessary, and when they are there, it's best to make sure they're to high level structures like other Controllers rather than to Models or lower level components.  If you find yourself in need of access to a model or some low level component in a State, it's probably better to just create a field on the state you're using it in, then setting that reference inside the State's Enable method.
+
+### What do the states do?
+States are a way for us to control the flow of the game, something really crucial in a turn based game.  States can do a lot of things, such as receive and act on input from the player, carry out animations, or load data for the game.  In our state machine, only one state can be active at a time, which gives us really tight control on the order in which things happen in the game.  
+
+Input depends on the state.  Our game has an InputController component which is always active, and its job is simply to send off notifications to our game scene whenever the player presses an input.  States are responsible for listening for those notifications and reacting to them.  This means that each state can respond to player input totally differently, which is really useful in a turn based game with lots of menu navigation.  
+
+### Adding States to the BattleController
+Adding a state is easy.  Create a new class in the Scripts/Controller/BattleStates directory, and make sure the class inherits from the BattleState base class.  The base class has the basic implementation of Enable and Disable, and also creates InputMethods (though there is no basic implementation for those)
+You can override the basic methods for Inputs by just creating an override method in your new state and writing whatever you want.  However, if you need to do something extra in the Enable or Disable Methods, you need to make sure you call the base version of those methods (base.Enable(), base.Disable()) to ensure you're properly clearing the scene of the state's listeners.  If you don't remember to do this, it means that there would be two different listeners in the scene listening for the same notification, which could result in very confusing behavior.
