@@ -2,12 +2,17 @@ This is a very useful bit of architecture I got from [The Liquid Fire](http://th
 
 ### Posting and Listening
 The notification center makes it possible for every class in our game to post notifications and to add listeners that react to a particular notification.  This allows our low level models and components to talk to each other indirectly, which saves us a lot of headaches when it comes to managing a bunch of direct references.  For a class to post a notification, it's really easy -- all you need to write is one line:
-```this.PostNotification("NotificationName", object)```.  The `NotificationName` is a string that needs to match up exactly with the thing the intended listener is listening for, so typos there are potentially dangerous (more on that later).  The `object` is what really shows off how powerful this system is -- we can add any object we want as an argument, and it gets sent to the listener.  Effectively, we can pass any bit of data to the listener, with no constraints.  This is incredibly useful, but just be careful!  Type errors can trip you up here, and you need to know exactly what posters are posting and that it matches up with what listeners are expecting to recieve.
+```
+this.PostNotification("NotificationName", object)
+```  
+The `NotificationName` is a string that needs to match up exactly with the thing the intended listener is listening for, so typos there are potentially dangerous (more on that later).  The `object` is what really shows off how powerful this system is -- we can add any object we want as an argument, and it gets sent to the listener.  Effectively, we can pass any bit of data to the listener, with no constraints.  This is incredibly useful, but just be careful!  Type errors can trip you up here, and you need to know exactly what posters are posting and that it matches up with what listeners are expecting to recieve.
 
 Listening is a little more complicated.  Usually, Listeners will be Unity Components and inherit from the Monobehaviour class.  This means we can use the built-in `Start` method to set up our listeners when the scene starts so we avoid situations where notifications are posted before the listener has started listening.  Already this presents a design pitfall -- Don't use notifications when loading data for initialization of any kind.  We can't control when exactly Start methods get called, so posting notifications wont work reliably until all the Listeners are set up.
 
 Adding a listener looks like this:
-`this.AddObserver(OnNotification, "NotificationName")`
+```
+this.AddObserver(OnNotification, "NotificationName")
+```
 the `NotificationName` is the same string as the one we posted before, so that means that these objects will be talking to each other.  When the notification above gets posted, this component will know.  It then responds by calling the method with the name that gets passed as the first parameter, here it's `OnNotification`. The method can be called anything, but I think our convention should be to have it match the name of the notification, or at least be close to it.  We can implement it as follows:
 ```
 public void OnNotification(object sender, object obj)
