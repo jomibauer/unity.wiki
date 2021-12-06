@@ -51,3 +51,8 @@ public void OnTileInfo(object sender, object tile)
 }
 ```
 Both lines, the commented and uncommented ones, do the same thing: they explicilty cast the generic object to the type we want, a Tile.  Because tile is an object of type Tile, the cast will be successful.  If we cast a Tile to the type Round, for example, C# will complain about no such type cast exists.  Thus, we have makeshift type safety.
+
+### NotificationBook
+Earlier we mentioned an issue with Notification names being strings.  As we saw above, posters an listeners need to have the exact same string as a notification name, otherwise they will not be looking/saying the right thing and they wont be able to talk to each other.  A typo in a string won't throw an error of any kind, so this is a dangerous situation, as any bugs arising from this will be very quiet.  
+
+However, we have a solution -- the NotificationBook class!!
