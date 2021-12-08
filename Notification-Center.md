@@ -1,5 +1,8 @@
 This is a very useful bit of architecture I got from [The Liquid Fire](http://theliquidfire.com/2015/06/15/better-than-events/).  You can read the whole article there to get a detailed view of its implementation, but I'll just put a few notes here on how to use this in our game.
 
+### What is it
+The Notification center is a design pattern that allows us to pass data between objects in our Unity scene without tight coupling.  A Unit can, for example, tell the GridController where it is located on the grid without needing a direct reference to it, using notifications.  Our implementation includes an Extensions class that inherits from the base Unity Object, which means that any C# class we have in our scene is able to act as both a listener and a poster of notifications.  This system is all over the place in this project, and drives data exchange in awarding exp, skirmishes between units, between updating unit locations, basically everything.  Understanding it is really important to know what's going on in the code.  Fortunately its not too complicated.
+
 ### Posting and Listening
 The notification center makes it possible for every class in our game to post notifications and to add listeners that react to a particular notification.  This allows our low level models and components to talk to each other indirectly, which saves us a lot of headaches when it comes to managing a bunch of direct references.  For a class to post a notification, it's really easy -- all you need to write is one line:
 ```
