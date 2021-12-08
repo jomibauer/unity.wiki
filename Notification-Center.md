@@ -55,4 +55,14 @@ Both lines, the commented and uncommented ones, do the same thing: they explicil
 ### NotificationBook
 Earlier we mentioned an issue with Notification names being strings.  As we saw above, posters an listeners need to have the exact same string as a notification name, otherwise they will not be looking/saying the right thing and they wont be able to talk to each other.  A typo in a string won't throw an error of any kind, so this is a dangerous situation, as any bugs arising from this will be very quiet.  
 
-However, we have a solution -- the NotificationBook class!!
+However, we have a solution -- the NotificationBook struct!!
+
+The NotificationBook is a static lookup struct we use to document our Notifications and prevent us from making typos when typing Notification names.  Whenever the need arises for a new notification, it should be put into the notification book as a string property with the same name.  Next to the notification, you should also write in a comment the name of the class that listens for the notification, as well as any classes that post the notification.  It's easy to find these by using vscode's reference lookup, but it saves us a bit of time for the notifications with a lot of posters.
+
+For reference, a new notification should look like this:
+```
+public static string NOTIFICATION_NAME = "NOTIFICATION_NAME" // listener: NotificationListener, poster: NotificationPosterA, NotificationPosterB
+```
+
+Keep the notifications grouped in the relevant region, creating a new one whenever necessary.  Keep the regions alphabetized and the notifications alphabetized within each region.
+ 
